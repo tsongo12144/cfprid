@@ -1,0 +1,147 @@
+@import '@fontsource/lato/300.css';
+@import '@fontsource/lato/400.css';
+@import '@fontsource/lato/700.css';
+
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Lato', ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  @apply m-0 min-h-dvh bg-slate-50 font-sans text-slate-900 antialiased;
+}
+
+#root {
+  @apply min-h-dvh;
+}
+
+@layer components {
+  .nav-link {
+    @apply relative inline-block w-full py-2.5 text-base font-medium tracking-wide text-slate-700 uppercase transition-colors duration-200 hover:text-slate-900 md:w-auto md:py-1 md:text-[0.85rem];
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-1 left-0 h-0.5 w-0 rounded-full bg-linear-to-r from-amber-500 via-red-600 to-blue-700 transition-[width] duration-300 ease-out md:bottom-0;
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    @apply w-full;
+  }
+
+  .nav-link:focus-visible {
+    @apply rounded-sm text-slate-900 outline-none ring-2 ring-blue-700/30 ring-offset-2;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-none bg-slate-900 px-4 py-2.5 text-sm font-bold tracking-wide text-white uppercase transition hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-none border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold tracking-wide text-slate-800 uppercase transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700;
+  }
+
+  button,
+  [role='button'] {
+    border-radius: 0;
+  }
+
+  .page-title,
+  .section-title {
+    @apply mb-3 text-center text-2xl font-bold tracking-wide text-slate-900 uppercase sm:text-3xl;
+  }
+
+  .page-header--center {
+    @apply mx-auto max-w-4xl text-center;
+  }
+
+  .page-description {
+    @apply mt-3 text-base leading-relaxed text-slate-600 sm:text-lg;
+  }
+
+  .page-header--center .page-title {
+    @apply mb-0;
+  }
+
+  .card-title {
+    @apply text-base font-bold tracking-wide text-slate-900 uppercase sm:text-lg;
+  }
+
+  .text-label {
+    @apply text-xs font-semibold tracking-wide text-amber-700 uppercase;
+  }
+
+  .section-lead {
+    @apply mx-auto mb-6 max-w-3xl text-center text-base leading-relaxed text-slate-600 sm:text-lg;
+  }
+
+  .prose-block {
+    @apply space-y-4 leading-relaxed text-slate-700;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.65s ease,
+      transform 0.65s ease;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .form-field {
+    @apply relative;
+  }
+
+  .form-label {
+    @apply mb-2 block text-xs font-bold tracking-[0.12em] text-slate-700 uppercase;
+    transition: color 0.25s ease;
+  }
+
+  .form-field:focus-within .form-label {
+    @apply text-blue-800;
+  }
+
+  .form-control {
+    @apply w-full rounded-none border border-slate-300 bg-white px-3 py-3 text-slate-900 outline-none;
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .form-control::placeholder {
+    @apply text-slate-400;
+  }
+
+  .form-control:hover {
+    @apply border-slate-400;
+  }
+
+  .form-control:focus {
+    @apply border-blue-800;
+    box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.15);
+    transform: translateY(-1px);
+  }
+
+  .map-embed {
+    @apply h-80 w-full border-0;
+  }
+}
+
+@utility sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
